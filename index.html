@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Bloom — Pregnancy Care & Guidance</title>
+	<style>
+		/* ===== CSS VARIABLES ===== */
+		:root {
+			--rose: #f7c5c5;
+			--rose-deep: #e8878a;
+			--peach: #fde8d8;
+			--peach-mid: #f5c9a8;
+			--lavender: #e8e0f5;
+			--lavender-mid: #c5b8e8;
+			--sage: #d8ecd8;
+			--cream: #fffaf5;
+			--white: #ffffff;
+			--text-dark: #4a3f3f;
+			--text-mid: #7a6b6b;
+			--text-light: #b09898;
+			--radius: 18px;
+			--shadow: 0 4px 24px rgba(180, 140, 140, 0.13);
+			--shadow-lg: 0 8px 40px rgba(180, 140, 140, 0.18);
+			--transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+			--font-head: 'Georgia', 'Times New Roman', serif;
+			--font-body: 'Segoe UI', 'Helvetica Neue', sans-serif;
+		}
+
+		/* ===== RESET & BASE ===== */
+		*,
+		*::before,
+		*::after {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			font-family: var(--font-body);
+			background: var(--cream);
+			color: var(--text-dark);
+			line-height: 1.7;
+			overflow-x: hidden;
+		}
+
+		img {
+			max-width: 100%;
+			display: block;
+		}
+
+		a {
+			text-decoration: none;
+			color: inherit;
+		}
+
+		ul {
+			list-style: none;
+		}
+
+		/* ===== SCROLLBAR ===== */
+		::-webkit-scrollbar {
+			width: 6px;
+		}
+
+		::-webkit-scrollbar-thumb {
+			background: var(--rose);
+			border-radius: 3px;
+		}
+
+		/* ===== NAVBAR ===== */
+		nav {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			z-index: 1000;
+			background: rgba(255, 250, 245, 0.92);
+			backdrop-filter: blur(12px);
+			border-bottom: 1px solid rgba(247, 197, 197, 0.3);
+			padding: 0 5%;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			height: 68px;
+			transition: box-shadow var(--transition);
+		}
+
+		nav.scrolled {
+			box-shadow: var(--shadow);
+		}
+
+		.nav-logo {
+			font-family: var(--font-head);
+			font-size: 1.6rem;
+			color: var(--rose-deep);
+			letter-spacing: 1px;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.nav-logo span {
+			font-size: 1.4rem;
+		}
+
+		.nav-links {
+			display: flex;
+			gap: 6px;
+			align-items: center;
+		}
+
+		.nav-links a {
+			padding: 7px 14px;
+			border-radius: 50px;
+			font-size: 0.85rem;
+			font-weight: 500;
+			color: var(--text-mid);
+			transition: background var(--transition), color var(--transition);
+		}
+
+		.nav-links a:hover,
+		.nav-links a.active {
+			background: var(--rose);
+			color: var(--text-dark);
+		}
+
+		.hamburger {
+			display: none;
+			flex-direction: column;
+			gap: 5px;
+			cursor: pointer;
+			padding: 8px;
+			border: none;
+			background: none;
+		}
+
+		.hamburger span {
+			display: block;
+			width: 24px;
+			height: 2px;
+			background: var(--rose-deep);
+			border-radius: 2px;
+			transition: var(--transition);
+		}
+
+		.mobile-menu {
+			display: none;
+			position: fixed;
+			top: 68px;
+			left: 0;
+			right: 0;
+			background: var(--white);
+			border-bottom: 1px solid var(--rose);
+			padding: 20px 5%;
+			flex-direction: column;
+			gap: 4px;
+			z-index: 999;
+		}
+
+		.mobile-menu.open {
+			display: flex;
+		}
+
+		.mobile-menu a {
+			padding: 12px 16px;
+			border-radius: var(--radius);
+			font-size: 0.95rem;
+			color: var(--text-mid);
+			font-weight: 500;
+			transition: background var(--transition);
+		}
+
+		.mobile-menu a:hover {
+			background: var(--peach);
+		}
+
+		/* ===== PAGE SECTIONS ===== */
+		.page {
+			display: none;
+		}
+
+		.page.active {
+			display: block;
+		}
+
+		/* ===== SECTION WRAPPER ===== */
+		.section {
+			padding: 100px 5% 60px;
+			max-width: 1100px;
+			margin: 0 auto;
+		}
+
+		.section-title {
+			font-family: var(--font-head);
+			font-size: clamp(1.8rem, 4vw, 2.6rem);
+			color: var(--text-dark);
+			margin-bottom: 10px;
+			text-align: center;
+		}
+
+		.section-sub {
+			text-align: center;
+			color: var(--text-mid);
+			font-size: 1rem;
+			margin-bottom: 50px;
+		}
+
+		/* ===== HERO ===== */
+		.hero {
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			text-align: center;
+			padding: 80px 5% 60px;
+			background: linear-gradient(160deg, var(--cream) 0%, var(--peach) 40%, var(--rose) 100%);
+			position: relative;
+			overflow: hidden;
+		}
+
+		.hero::before {
+			content: '';
+			position: absolute;
+			top: -40%;
+			right: -20%;
+			width: 70vw;
+			height: 70vw;
+			background: radial-gradient(circle, rgba(232, 224, 245, 0.5) 0%, transparent 70%);
+			pointer-events: none;
+		}
+
+		.hero::after {
+			content: '';
+			position: absolute;
+			bottom: -20%;
+			left: -10%;
+			width: 50vw;
+			height: 50vw;
+			background: radial-gradient(circle, rgba(247, 197, 197, 0.4) 0%, transparent 70%);
+			pointer-events: none;
+		}
+
+		.hero-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			background: var(--white);
+			border-radius: 50px;
+			padding: 8px 20px;
+			font-size: 0.82rem;
+			color: var(--rose-deep);
+			font-weight: 600;
+			box-shadow: var(--shadow);
+			margin-bottom: 28px;
+			animation: fadeUp 0.6s ease both;
+		}
+
+		.hero h1 {
+			font-family: var(--font-head);
+			font-size: clamp(2.4rem, 6vw, 4.2rem);
+			line-height: 1.18;
+			color: var(--text-dark);
+			max-width: 700px;
+			margin-bottom: 20px;
+			animation: fadeUp 0.6s 0.1s ease both;
+		}
+
+		.hero h1 em {
+			color: var(--rose-deep);
+			font-style: normal;
+		}
+
+		.hero p {
+			font-size: 1.1rem;
+			color: var(--text-mid);
+			max-width: 520px;
+			margin-bottom: 40px;
+			animation: fadeUp 0.6s 0.2s ease both;
+		}
+
+		.hero-btns {
+			display: flex;
+			gap: 14px;
+			flex-wrap: wrap;
+			justify-content: center;
+			animation: fadeUp 0.6s 0.3s ease both;
+		}
+
+		.btn {
+			padding: 14px 30px;
+			border-radius: 50px;
+			font-size: 0.95rem;
+			font-weight: 600;
+			cursor: pointer;
+			border: none;
+			transition: var(--transition);
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.btn-primary {
+			background: var(--rose-deep);
+			color: var(--white);
+			box-shadow: 0 4px 20px rgba(232, 135, 138, 0.35);
+		}
+
+		.btn-primary:hover {
+			background: #d6666a;
+			box-shadow: 0 6px 28px rgba(232, 135, 138, 0.45);
+			transform: translateY(-2px);
+		}
+
+		.btn-secondary {
+			background: var(--white);
+			color: var(--rose-deep);
+			box-shadow: var(--shadow);
+		}
+
+		.btn-secondary:hover {
+			background: var(--rose);
+			transform: translateY(-2px);
+		}
+
+		/* Hero cards row */
+		.hero-cards {
+			display: flex;
+			gap: 16px;
+			flex-wrap: wrap;
+			justify-content: center;
+			margin-top: 60px;
+			animation: fadeUp 0.6s 0.4s ease both;
+		}
+
+		.hero-card {
+			background: rgba(255, 255, 255, 0.75);
+			backdrop-filter: blur(8px);
+			border-radius: var(--radius);
+			padding: 20px 24px;
+			text-align: center;
+			min-width: 130px;
+			box-shadow: var(--shadow);
+			transition: transform var(--transition);
+		}
+
+		.hero-card:hover {
+			transform: translateY(-4px);
+		}
+
+		.hero-card .icon {
+			font-size: 1.8rem;
+			margin-bottom: 8px;
+		}
+
+		.hero-card p {
+			font-size: 0.8rem;
+			font-weight: 600;
+			color: var(--text-mid);
+		}
+
+		/* ===== CARDS GRID ===== */
+		.cards-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+			gap: 22px;
+		}
+
+		.card {
+			background: var(--white);
+			border-radius: var(--radius);
+			padding: 28px;
+			box-shadow: var(--shadow);
+			transition: transform var(--transition), box-shadow var(--transition);
+			border: 1.5px solid transparent;
+		}
+
+		.card:hover {
+			transform: translateY(-5px);
+			box-shadow: var(--shadow-lg);
+			border-color: var(--rose);
+		}
+
+		.card .card-icon {
+			font-size: 2rem;
+			margin-bottom: 14px;
+		}
+
+		.card h3 {
+			font-family: var(--font-head);
+			font-size: 1.15rem;
+			margin-bottom: 8px;
+			color: var(--text-dark);
+		}
+
+		.card p {
+			font-size: 0.88rem;
+			color: var(--text-mid);
+			line-height: 1.65;
+		}
+
+		.card-tag {
+			display: inline-block;
+			margin-top: 14px;
+			padding: 4px 12px;
+			border-radius: 50px;
+			font-size: 0.75rem;
+			font-weight: 600;
+		}
+
+		.tag-rose {
+			background: var(--rose);
+			color: #8b4a4a;
+		}
+
+		.tag-lavender {
+			background: var(--lavender);
+			color: #5a4a8b;
+		}
+
+		.tag-peach {
+			background: var(--peach);
+			color: #8b5a30;
+		}
+
+		.tag-sage {
+			background: var(--sage);
+			color: #3a6a3a;
+		}
+
+		/* ===== TRIMESTER TABS ===== */
+		.trimester-tabs {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+			justify-content: center;
+			margin-bottom: 36px;
+		}
+
+		.tab-btn {
+			padding: 10px 24px;
+			border-radius: 50px;
+			border: 2px solid var(--rose);
+			background: transparent;
+			font-size: 0.9rem;
+			font-weight: 600;
+			cursor: pointer;
+			color: var(--text-mid);
+			transition: var(--transition);
+		}
+
+		.tab-btn.active,
+		.tab-btn:hover {
+			background: var(--rose-deep);
+			color: var(--white);
+			border-color: var(--rose-deep);
+		}
+
+		.trimester-content {
+			display: none;
+		}
+
+		.trimester-content.active {
+			display: block;
+		}
+
+		/* Accordion */
+		.accordion {
+			margin-bottom: 12px;
+			border-radius: var(--radius);
+			overflow: hidden;
+			box-shadow: var(--shadow);
+		}
+
+		.accordion-header {
+			width: 100%;
+			background: var(--white);
+			padding: 18px 24px;
+			text-align: left;
+			border: none;
+			cursor: pointer;
+			font-size: 0.95rem;
+			font-weight: 600;
+			color: var(--text-dark);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			transition: background var(--transition);
+		}
+
+		.accordion-header:hover {
+			background: var(--peach);
+		}
+
+		.accordion-header .acc-icon {
+			font-size: 1.1rem;
+			transition: transform var(--transition);
+		}
+
+		.accordion-header.open .acc-icon {
+			transform: rotate(45deg);
+		}
+
+		.accordion-body {
+			background: var(--white);
+			padding: 0 24px;
+			max-height: 0;
+			overflow: hidden;
+			transition: max-height 0.4s ease, padding 0.3s ease;
+		}
+
+		.accordion-body.open {
+			max-height: 400px;
+			padding: 0 24px 20px;
+		}
+
+		.accordion-body p,
+		.accordion-body li {
+			font-size: 0.88rem;
+			color: var(--text-mid);
+			line-height: 1.75;
+		}
+
+		.accordion-body ul {
+			padding-left: 14px;
+		}
+
+		.accordion-body li {
+			padding: 3px 0;
+			position: relative;
+			padding-left: 16px;
+		}
+
+		.accordion-body li::before {
+			content: '🌸';
+			position: absolute;
+			left: -4px;
+			font-size: 0.7rem;
+			top: 5px;
+		}
+
+		/* ===== NUTRITION TABLE ===== */
+		.nutrition-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+			gap: 18px;
+			margin-top: 10px;
+		}
+
+		.nutrition-card {
+			background: var(--white);
+			border-radius: var(--radius);
+			padding: 22px;
+			box-shadow: var(--shadow);
+		}
+
+		.nutrition-card .nut-icon {
+			font-size: 2rem;
+			margin-bottom: 10px;
+		}
+
+		.nutrition-card h4 {
+			font-size: 1rem;
+			font-weight: 700;
+			margin-bottom: 6px;
+			color: var(--text-dark);
+		}
+
+		.nutrition-card p {
+			font-size: 0.82rem;
+			color: var(--text-mid);
+		}
+
+		.nut-bar {
+			height: 6px;
+			border-radius: 3px;
+			margin-top: 10px;
+		}
+
+		.nut-bar-fill {
+			height: 100%;
+			border-radius: 3px;
+			background: var(--rose-deep);
+		}
+
+		/* Daily routine timeline */
+		.timeline {
+			position: relative;
+			padding-left: 36px;
+		}
+
+		.timeline::before {
+			content: '';
+			position: absolute;
+			left: 10px;
+			top: 0;
+			bottom: 0;
+			width: 2px;
+			background: var(--rose);
+		}
+
+		.timeline-item {
+			position: relative;
+			margin-bottom: 28px;
+		}
+
+		.timeline-dot {
+			position: absolute;
+			left: -32px;
+			top: 4px;
+			width: 18px;
+			height: 18px;
+			border-radius: 50%;
+			background: var(--rose-deep);
+			border: 3px solid var(--white);
+			box-shadow: 0 0 0 3px var(--rose);
+		}
+
+		.timeline-time {
+			font-size: 0.75rem;
+			font-weight: 700;
+			color: var(--rose-deep);
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			margin-bottom: 4px;
+		}
+
+		.timeline-card {
+			background: var(--white);
+			border-radius: var(--radius);
+			padding: 18px 22px;
+			box-shadow: var(--shadow);
+		}
+
+		.timeline-card h4 {
+			font-size: 0.95rem;
+			font-weight: 700;
+			margin-bottom: 5px;
+		}
+
+		.timeline-card p {
+			font-size: 0.83rem;
+			color: var(--text-mid);
+		}
+
+		/* ===== WELLNESS ===== */
+		.wellness-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+			gap: 22px;
+		}
+
+		.wellness-card {
+			background: var(--white);
+			border-radius: var(--radius);
+			overflow: hidden;
+			box-shadow: var(--shadow);
+			transition: transform var(--transition);
+		}
+
+		.wellness-card:hover {
+			transform: translateY(-4px);
+		}
+
+		.wellness-header {
+			padding: 28px;
+			background: linear-gradient(135deg, var(--lavender), var(--rose));
+			text-align: center;
+		}
+
+		.wellness-header .w-icon {
+			font-size: 2.5rem;
+		}
+
+		.wellness-header h3 {
+			font-family: var(--font-head);
+			font-size: 1.15rem;
+			margin-top: 10px;
+		}
+
+		.wellness-body {
+			padding: 20px 24px;
+		}
+
+		.wellness-body p {
+			font-size: 0.86rem;
+			color: var(--text-mid);
+			margin-bottom: 14px;
+		}
+
+		.wellness-body .tip {
+			background: var(--lavender);
+			border-radius: 10px;
+			padding: 12px 16px;
+			font-size: 0.82rem;
+			color: var(--text-mid);
+			font-style: italic;
+		}
+
+		/* Mood tracker */
+		.mood-tracker {
+			background: var(--white);
+			border-radius: var(--radius);
+			padding: 32px;
+			box-shadow: var(--shadow);
+			text-align: center;
+			margin-top: 30px;
+		}
+
+		.mood-tracker h3 {
+			font-family: var(--font-head);
+			margin-bottom: 6px;
+		}
+
+		.mood-tracker p {
+			font-size: 0.88rem;
+			color: var(--text-mid);
+			margin-bottom: 24px;
+		}
+
+		.mood-emojis {
+			display: flex;
+			gap: 14px;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+
+		.mood-emoji {
+			width: 60px;
+			height: 60px;
+			border-radius: 50%;
+			font-size: 1.8rem;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			transition: var(--transition);
+			border: 3px solid transparent;
+			background: var(--cream);
+		}
+
+		.mood-emoji:hover,
+		.mood-emoji.selected {
+			border-color: var(--rose-deep);
+			transform: scale(1.15);
+			box-shadow: 0 4px 16px rgba(232, 135, 138, 0.3);
+		}
+
+		#mood-msg {
+			margin-top: 20px;
+			font-size: 0.9rem;
+			color: var(--rose-deep);
+			font-weight: 600;
+			min-height: 24px;
+		}
+
+		/* ===== EMERGENCY ===== */
+		.emergency-banner {
+			background: linear-gradient(135deg, #fde8d8, #f7c5c5);
+			border-radius: var(--radius);
+			padding: 28px 32px;
+			margin-bottom: 30px;
+			border-left: 5px solid var(--rose-deep);
+			display: flex;
+			align-items: flex-start;
+			gap: 18px;
+		}
+
+		.emergency-banner .em-icon {
+			font-size: 2rem;
+			flex-shrink: 0;
+		}
+
+		.emergency-banner h3 {
+			font-family: var(--font-head);
+			margin-bottom: 6px;
+			color: #b83a3a;
+		}
+
+		.emergency-banner p {
+			font-size: 0.88rem;
+			color: var(--text-mid);
+		}
+
+		.emergency-cards {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+			gap: 18px;
+		}
+
+		.emergency-card {
+			background: var(--white);
+			border-radius: var(--radius);
+			padding: 22px;
+			box-shadow: var(--shadow);
+			border-top: 4px solid var(--rose-deep);
+		}
+
+		.emergency-card h4 {
+			font-size: 1rem;
+			font-weight: 700;
+			margin-bottom: 8px;
+			color: #b83a3a;
+		}
+
+		.emergency-card ul {
+			padding-left: 4px;
+		}
+
+		.emergency-card li {
+			font-size: 0.84rem;
+			color: var(--text-mid);
+			padding: 3px 0 3px 18px;
+			position: relative;
+		}
+
+		.emergency-card li::before {
+			content: '⚠️';
+			position: absolute;
+			left: 0;
+			font-size: 0.65rem;
+			top: 6px;
+		}
+
+		/* ===== CONTACT FORM ===== */
+		.contact-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 40px;
+			align-items: start;
+		}
+
+		.contact-info h3 {
+			font-family: var(--font-head);
+			font-size: 1.6rem;
+			margin-bottom: 14px;
+		}
+
+		.contact-info p {
+			font-size: 0.9rem;
+			color: var(--text-mid);
+			margin-bottom: 24px;
+		}
+
+		.contact-item {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			padding: 14px 18px;
+			background: var(--white);
+			border-radius: 12px;
+			box-shadow: var(--shadow);
+			margin-bottom: 12px;
+		}
+
+		.contact-item .ci-icon {
+			font-size: 1.4rem;
+		}
+
+		.contact-item p {
+			font-size: 0.85rem;
+			color: var(--text-mid);
+			margin: 0;
+		}
+
+		.contact-item strong {
+			display: block;
+			font-size: 0.8rem;
+			color: var(--text-dark);
+		}
+
+		.form-card {
+			background: var(--white);
+			border-radius: var(--radius);
+			padding: 36px;
+			box-shadow: var(--shadow-lg);
+		}
+
+		.form-card h3 {
+			font-family: var(--font-head);
+			margin-bottom: 22px;
+		}
+
+		.form-group {
+			margin-bottom: 18px;
+		}
+
+		.form-group label {
+			display: block;
+			font-size: 0.82rem;
+			font-weight: 600;
+			color: var(--text-mid);
+			margin-bottom: 7px;
+		}
+
+		.form-group input,
+		.form-group textarea,
+		.form-group select {
+			width: 100%;
+			padding: 12px 16px;
+			border: 2px solid var(--peach);
+			border-radius: 12px;
+			font-size: 0.9rem;
+			font-family: var(--font-body);
+			background: var(--cream);
+			color: var(--text-dark);
+			transition: border-color var(--transition);
+			outline: none;
+		}
+
+		.form-group input:focus,
+		.form-group textarea:focus,
+		.form-group select:focus {
+			border-color: var(--rose-deep);
+		}
+
+		.form-group textarea {
+			resize: vertical;
+			min-height: 110px;
+		}
+
+		#form-success {
+			display: none;
+			padding: 16px;
+			background: var(--sage);
+			border-radius: 12px;
+			text-align: center;
+			font-size: 0.9rem;
+			font-weight: 600;
+			color: #3a6a3a;
+			margin-top: 12px;
+		}
+
+		/* ===== FOOTER ===== */
+		footer {
+			background: var(--text-dark);
+			color: #c9b8b8;
+			text-align: center;
+			padding: 36px 5%;
+		}
+
+		footer .footer-logo {
+			font-family: var(--font-head);
+			font-size: 1.5rem;
+			color: var(--rose);
+			margin-bottom: 10px;
+		}
+
+		footer p {
+			font-size: 0.82rem;
+			opacity: 0.7;
+			margin-bottom: 6px;
+		}
+
+		footer a {
+			color: var(--rose);
+		}
+
+		/* ===== ANIMATIONS ===== */
+		@keyframes fadeUp {
+			from {
+				opacity: 0;
+				transform: translateY(24px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.fade-in {
+			opacity: 0;
+			transform: translateY(20px);
+			transition: opacity 0.6s ease, transform 0.6s ease;
+		}
+
+		.fade-in.visible {
+			opacity: 1;
+			transform: none;
+		}
+
+		/* ===== RESPONSIVE ===== */
+		@media (max-width: 768px) {
+			.nav-links {
+				display: none;
+			}
+
+			.hamburger {
+				display: flex;
+			}
+
+			.contact-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.hero h1 {
+				font-size: 2rem;
+			}
+
+			.hero-cards {
+				gap: 10px;
+			}
+
+			.hero-card {
+				min-width: 100px;
+				padding: 14px 18px;
+			}
+
+			.section {
+				padding: 90px 5% 50px;
+			}
+		}
+
+		@media (max-width: 480px) {
+			.hero-btns {
+				flex-direction: column;
+				align-items: center;
+			}
+
+			.trimester-tabs {
+				gap: 6px;
+			}
+
+			.tab-btn {
+				padding: 8px 16px;
+				font-size: 0.82rem;
+			}
+		}
+
+		/* Tooltip */
+		.tooltip {
+			position: relative;
+			display: inline-block;
+		}
+
+		.tooltip .tt {
+			position: absolute;
+			bottom: 120%;
+			left: 50%;
+			transform: translateX(-50%) scale(0.9);
+			background: var(--text-dark);
+			color: var(--white);
+			padding: 6px 12px;
+			border-radius: 8px;
+			font-size: 0.78rem;
+			white-space: nowrap;
+			pointer-events: none;
+			opacity: 0;
+			transition: opacity 0.2s, transform 0.2s;
+		}
+
+		.tooltip:hover .tt {
+			opacity: 1;
+			transform: translateX(-50%) scale(1);
+		}
+
+		/* Progress bar */
+		.progress-wrap {
+			margin: 30px 0;
+		}
+
+		.progress-label {
+			display: flex;
+			justify-content: space-between;
+			font-size: 0.8rem;
+			color: var(--text-mid);
+			margin-bottom: 6px;
+		}
+
+		.progress-bar {
+			height: 10px;
+			background: var(--peach);
+			border-radius: 5px;
+			overflow: hidden;
+		}
+
+		.progress-fill {
+			height: 100%;
+			border-radius: 5px;
+			background: linear-gradient(90deg, var(--rose), var(--rose-deep));
+			transition: width 1.2s ease;
+		}
+
+		/* Quote block */
+		.quote-block {
+			background: linear-gradient(135deg, var(--lavender), var(--peach));
+			border-radius: var(--radius);
+			padding: 36px;
+			text-align: center;
+			margin: 40px 0;
+			box-shadow: var(--shadow);
+		}
+
+		.quote-block blockquote {
+			font-family: var(--font-head);
+			font-size: 1.4rem;
+			color: var(--text-dark);
+			line-height: 1.5;
+			font-style: italic;
+			margin-bottom: 14px;
+		}
+
+		.quote-block cite {
+			font-size: 0.85rem;
+			color: var(--text-mid);
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== NAV ===== -->
+	<nav id="navbar">
+		<div class="nav-logo">
+			<span>🌸</span> Bloom
+		</div>
+		<ul class="nav-links">
+			<li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+			<li><a href="#" onclick="showPage('tips')" id="nav-tips">Pregnancy Tips</a></li>
+			<li><a href="#" onclick="showPage('nutrition')" id="nav-nutrition">Nutrition</a></li>
+			<li><a href="#" onclick="showPage('routine')" id="nav-routine">Daily Care</a></li>
+			<li><a href="#" onclick="showPage('wellness')" id="nav-wellness">Wellness</a></li>
+			<li><a href="#" onclick="showPage('emergency')" id="nav-emergency">Emergency</a></li>
+			<li><a href="#" onclick="showPage('contact')" id="nav-contact">Support</a></li>
+		</ul>
+		<button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+			<span></span><span></span><span></span>
+		</button>
+	</nav>
+
+	<!-- Mobile Menu -->
+	<div class="mobile-menu" id="mobileMenu">
+		<a href="#" onclick="showPage('home');toggleMenu()">🏠 Home</a>
+		<a href="#" onclick="showPage('tips');toggleMenu()">🤰 Pregnancy Tips</a>
+		<a href="#" onclick="showPage('nutrition');toggleMenu()">🥗 Nutrition</a>
+		<a href="#" onclick="showPage('routine');toggleMenu()">📅 Daily Care</a>
+		<a href="#" onclick="showPage('wellness');toggleMenu()">🧘 Wellness</a>
+		<a href="#" onclick="showPage('emergency');toggleMenu()">🚨 Emergency</a>
+		<a href="#" onclick="showPage('contact');toggleMenu()">💬 Support</a>
+	</div>
+
+	<!-- ============================= HOME PAGE ============================= -->
+	<div class="page active" id="page-home">
+		<section class="hero">
+			<div class="hero-badge">🌷 Your gentle companion through every week</div>
+			<h1>Welcome to Your <em>Bloom</em> Journey</h1>
+			<p>Warm, trusted guidance for every stage of pregnancy — from the first flutter to the last push.</p>
+			<div class="hero-btns">
+				<button class="btn btn-primary" onclick="showPage('tips')">🤰 Explore Trimesters</button>
+				<button class="btn btn-secondary" onclick="showPage('emergency')">🚨 Emergency Help</button>
+			</div>
+			<div class="hero-cards">
+				<div class="hero-card">
+					<div class="icon">📅</div>
+					<p>Week-by-week</p>
+				</div>
+				<div class="hero-card">
+					<div class="icon">🥗</div>
+					<p>Nutrition Tips</p>
+				</div>
+				<div class="hero-card">
+					<div class="icon">🧘</div>
+					<p>Mind & Soul</p>
+				</div>
+				<div class="hero-card">
+					<div class="icon">👶</div>
+					<p>Baby Growth</p>
+				</div>
+				<div class="hero-card">
+					<div class="icon">💬</div>
+					<p>Expert Support</p>
+				</div>
+			</div>
+		</section>
+
+		<div class="section fade-in">
+			<h2 class="section-title">How Can We Help You Today?</h2>
+			<p class="section-sub">Everything you need, all in one gentle place.</p>
+			<div class="cards-grid">
+				<div class="card" onclick="showPage('tips')" style="cursor:pointer">
+					<div class="card-icon">🤰</div>
+					<h3>Pregnancy Tips by Trimester</h3>
+					<p>Week-by-week insights, symptoms explained, and what to expect as your baby grows.</p>
+					<span class="card-tag tag-rose">First · Second · Third</span>
+				</div>
+				<div class="card" onclick="showPage('nutrition')" style="cursor:pointer">
+					<div class="card-icon">🥗</div>
+					<h3>Health & Nutrition</h3>
+					<p>Foods that nourish you and your baby. Essential vitamins, safe foods, and what to avoid.</p>
+					<span class="card-tag tag-sage">Nutrients · Meals · Hydration</span>
+				</div>
+				<div class="card" onclick="showPage('routine')" style="cursor:pointer">
+					<div class="card-icon">🌅</div>
+					<h3>Daily Care Routine</h3>
+					<p>Your perfect daily schedule — from morning rituals to restful evenings.</p>
+					<span class="card-tag tag-peach">Morning · Afternoon · Night</span>
+				</div>
+				<div class="card" onclick="showPage('wellness')" style="cursor:pointer">
+					<div class="card-icon">🧘</div>
+					<h3>Mental Wellness</h3>
+					<p>Emotional care, stress relief, and gentle practices to keep your spirit calm and strong.</p>
+					<span class="card-tag tag-lavender">Mindfulness · Breathing · Self-care</span>
+				</div>
+				<div class="card" onclick="showPage('emergency')" style="cursor:pointer">
+					<div class="card-icon">🚨</div>
+					<h3>Emergency Guidance</h3>
+					<p>Know the warning signs. Quick reference for symptoms that need immediate attention.</p>
+					<span class="card-tag tag-rose">Warning Signs · When to Call</span>
+				</div>
+				<div class="card" onclick="showPage('contact')" style="cursor:pointer">
+					<div class="card-icon">💌</div>
+					<h3>Contact & Support</h3>
+					<p>Reach out to our care team. Ask questions, share concerns — we're here for you.</p>
+					<span class="card-tag tag-sage">Chat · Email · Helpline</span>
+				</div>
+			</div>
+
+			<div class="quote-block" style="margin-top:60px;">
+				<blockquote>"Giving birth is not only about making babies. It is about making mothers — strong, competent,
+					capable mothers who trust themselves."</blockquote>
+				<cite>— Peggy Vincent, Midwife</cite>
+			</div>
+		</div>
+		<footer>
+			<div class="footer-logo">🌸 Bloom</div>
+			<p>Pregnancy Care & Guidance · Always consult your healthcare provider for medical advice.</p>
+			<p><a href="#">Privacy</a> · <a href="#">Terms</a> · Made with love 💕</p>
+		</footer>
+	</div>
+
+	<!-- ============================= TIPS PAGE ============================= -->
+	<div class="page" id="page-tips">
+		<div class="section">
+			<h2 class="section-title">🤰 Pregnancy Tips by Trimester</h2>
+			<p class="section-sub">Click each trimester and expand topics to learn more.</p>
+
+			<div class="trimester-tabs">
+				<button class="tab-btn active" onclick="showTrimester('t1', this)">🌱 First Trimester (Weeks 1–12)</button>
+				<button class="tab-btn" onclick="showTrimester('t2', this)">🌼 Second Trimester (Weeks 13–26)</button>
+				<button class="tab-btn" onclick="showTrimester('t3', this)">🌸 Third Trimester (Weeks 27–40)</button>
+			</div>
+
+			<!-- First Trimester -->
+			<div class="trimester-content active" id="t1">
+				<div class="quote-block" style="margin-bottom:28px;">
+					<blockquote>"The seed of life is planted. Tiny but mighty, your baby has begun."</blockquote>
+				</div>
+				<div class="progress-wrap">
+					<div class="progress-label"><span>Progress</span><span>Weeks 1–12 (30%)</span></div>
+					<div class="progress-bar">
+						<div class="progress-fill" style="width:30%"></div>
+					</div>
+				</div>
+				<div class="accordion">
+					<button class="accordion-header" onclick="toggleAccordion(this)">
+						🩺 Common Symptoms <span class="acc-icon">+</span>
+					</button>
+					<div class="accordion-body">
+						<p>Your body is going through major changes. Here are common first-trimester symptoms:</p>
+						<ul>
+							<li>Morning sickness (nausea & vomiting) — often eases after week 12</li>
+							<li>Breast tenderness and swelling</li>
+							<li>Extreme fatigue — your body is working hard!</li>
+							<li>Frequent urination as kidneys filter more blood</li>
+							<li>Food cravings or aversions</li>
+							<li>Heightened sense of smell</li>
+							<li>Light spotting (implantation bleeding) — normal in early weeks</li>
+						</ul>
+					</div>
+				</div>
+				<div class="accordion">
+					<button class="accordion-header" onclick="toggleAccordion(this)">
+						💊 Vitamins & Supplements <span class="acc-icon">+</span>
+					</button>
+					<div class="accordion-body">
+						<ul>
+							<li>Folic acid (400–800 mcg daily) — prevents neural tube defects</li>
+							<li>Vitamin D — supports bone development</li>
+							<li>Iron — prevents anaemia</li>
+							<li>Calcium — for baby's developing bones and teeth</li>
+							<li>Omega-3 fatty acids — brain and eye development</li>
+							<li>Always consult your doctor before starting supplements</li>
+						</ul>
+					</div>
+				</div>
+				<div class="accordion">
+					<button class="accordion-header" onclick="toggleAccordion(this)">
+						👶 Baby Development <span class="acc-icon">+</span>
+					</button>
+					<div class="accordion-body">
+						<ul>
+							<li>Week 4: Embryo is the size of a poppy seed. Heart begins forming.</li>
+							<li>Week 6: Heartbeat detectable via ultrasound. Brain and spinal cord forming.</li>
+							<li>Week 8: Arms, legs, fingers forming. Baby is about 1 cm.</li>
+							<li>Week 10: Eyes visible, organs forming. Now called a "fetus."</li>
+							<li>Week 12: All major organs formed. Baby is about 5–6 cm and 14g.</li>
+						</ul>
+					</div>
+				</div>
+				<div class="accordion">
+					<button class="accordion-header" onclick="toggleAccordion(this)">
+						📋 Doctor Visits & Tests <span class="acc-icon">+</span>
+					</button>
+					<div class="accordion-body">
+						<ul>
+							<li>First prenatal visit — confirm pregnancy, blood tests, BP check</li>
+							<li>Nuchal translucency ultrasound (weeks 11–14)</li>
+							<li>Blood type and Rh factor test</li>
+							<li>Rubella immunity check</li>
+							<li>HIV, hepatitis B, STI screening</li>
+							<li>Genetic screening (optional but recommended)</li>
+						</ul>
+					</div>
+				</div>
+				<div class="accordion">
+					<button class="accordion-header" onclick="toggleAccordion(this)">
+						💡 Self-Care Tips <span class="acc-icon">+</span>
+					</button>
+					<div class="accordion-body">
+						<ul>
+							<li>Eat small, frequent meals to manage nausea</li>
+							<li>Stay hydrated — at least 8–10 glasses of water daily</li>
+							<li>Get plenty of rest — nap when you can</li>
+							<li>Avoid alcohol, smoking, and raw/undercooked foods</li>
+							<li>Limit caffeine to under 200mg/day</li>
+							<li>Talk to your partner and loved ones about how you feel</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<!-- Second Trimester -->
+			<div class="trimester-content" id="t2">
+				<div class="quote-block" style="margin-bottom:28px;">
+					<blockquote>"The golden trimester — energy returns and your bump begins to show beautifully."</blockquote>
+				</div>
+				<div class="progress-wrap">
+					<div class="progress-label"><span>Progress</span><span>Weeks 13–26 (65%)</span></div>
+					<div class="progress-bar">
+						<div class="progress-fill" style="width:65%"></div>
+					</div>
+				</div>
+				<div class="accordion">
+					<button class="accordion-header" onclick="toggleAccordion(this)">
+						😊 What Changes in Your Body <span class="acc-icon">+</span>
+					</button>
+					<div class="accordion-body">
+						<ul>
+							<li>Morning sickness typically fades — energy returns!</li>
+							<li>Baby bump becomes visible around weeks 16–20</li>
+							<li>You may feel baby's first movements (quickening) around week 18–22</li>
+							<li>Skin changes — linea nigra (dark line), possible stretch marks</li>
+							<li>Backache and round ligament pain as uterus grows</li>
+							<li>Increased appetite — embrace it mindfully</li>
+						</ul>
+					</div>
+				</div>
+				<div class="accordion">
+					<button class="accordion-header" onclick="toggleAccordion(this)">
+						👶 Baby's Milestones <span class="acc-icon">+</span>
+					</button>
+					<div class="accordion-body">
+						<ul>
+							<li>Week 14: Baby can make facial expressions. Gender is distinguishable.</li>
+							<li>Week 16: Baby can hear your voice. Skeletal system hardening.</li>
+							<li>Week 20: Anatomy scan ultrasound. Baby is about 25 cm and 300g.</li>
+							<li>Week 22: Baby responds to sound and light.</li>
+							<li>Week 26: Lungs start producing surfactant. Eyes partially open.</li>
+						</ul>
+					</div>
+				</div>
+				<div class="accordion">
+					<button class="accordion-header" onclick="toggleAccordion(this)">
+						🏃 Safe Exercises <span class="acc-icon">+</span>
+					</button>
+					<div class="accordion-body">
+						<ul>
+							<li>Walking — 30 minutes daily is ideal</li>
+							<li>Prenatal yoga — improves flexibility and reduces stress</li>
+							<li>Swimming — low-impact and great for back pain</li>
+							<li>Pelvic floor exercises (Kegels) — prepare for labor</li>
+							<li>Avoid contact sports, lying flat on back after week 16</li>
+						</ul>
+					</div>
+				</div>
+				<div class="accordion">
+					<button class="accordion-header" onclick="toggleAccordion(this)">
+						📋 Medical Checkups <span class="acc-icon">+</span>
+					</button>
+					<div class="accordion-body">
+						<ul>
+							<li>Anatomy ultrasound scan (week 18–22) — detailed baby check</li>
+							<li>Glucose tolerance test (week 24–28) — screens for gestational diabetes</li>
+							<li>Iron levels check</li>
+							<li>Blood pressure monitoring</li>
+							<li>Cervical length measurement if at risk for preterm labor</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<!-- Third Trimester -->
+			<div class="trimester-content" id="t3">
+				<div class="quote-block" style="margin-bottom:28px;">
+					<blockquote>"The final stretch — your body preparing for the greatest moment of your life."</blockquote>
+				</div>
+				<div class="progress-wrap">
+					<div class="progress-label"><span>Progress</span><span>Weeks 27–40 (100%)</span></div>
+					<div class="progress-bar">
+						<div class="progress-fill" style="width:98%"></div>
+					</div>
+				</div>
+				<div class="accordion">
+					<button class="accordion-header" onclick="toggleAccordion(this)">
+						😮 Preparing for Labor <span class="acc-icon">+</span>
+					</button>
+					<div class="accordion-body">
+						<ul>
+							<li>Learn to recognize early labor signs: regular contractions, water breaking, "bloody show"</li>
+							<li>Pack your hospital bag by week 35</li>
+							<li>Practice breathing techniques and relaxation</li>
+							<li>Discuss birth plan with your doctor</li>
+							<li>Arrange transport to the hospital in advance</li>
+						</ul>
+					</div>
+				</div>
+				<div class="accordion">
+					<button class="accordion-header" onclick="toggleAccordion(this)">
+						👶 Baby is Almost Ready <span class="acc-icon">+</span>
+					</button>
+					<div class="accordion-body">
+						<ul>
+							<li>Week 28: Brain development rapid. Baby weighs about 1 kg.</li>
+							<li>Week 32: Baby practices breathing. Fat layers developing under skin.</li>
+							<li>Week 36: Baby considered "early term." Most organs ready.</li>
+							<li>Week 38–40: Baby is full-term. Head typically engaged (drops into pelvis).</li>
+						</ul>
+					</div>
+				</div>
+				<div class="accordion">
+					<button class="accordion-header" onclick="toggleAccordion(this)">
+						🧳 Hospital Bag Checklist <span class="acc-icon">+</span>
+					</button>
+					<div class="accordion-body">
+						<ul>
+							<li>ID, insurance cards, birth plan copies</li>
+							<li>Comfortable gown/robe and slippers</li>
+							<li>Toiletries: toothbrush, lip balm, hair ties</li>
+							<li>Snacks for labor and recovery</li>
+							<li>Baby's first outfit, blanket, and diapers</li>
+							<li>Phone charger and camera</li>
+							<li>Music playlist or relaxation tools</li>
+						</ul>
+					</div>
+				</div>
+				<div class="accordion">
+					<button class="accordion-header" onclick="toggleAccordion(this)">
+						🤱 Breastfeeding Preparation <span class="acc-icon">+</span>
+					</button>
+					<div class="accordion-body">
+						<ul>
+							<li>Attend a breastfeeding class if available</li>
+							<li>Get a nursing bra that fits well</li>
+							<li>Learn about latching techniques</li>
+							<li>Colostrum (first milk) is extremely valuable for the newborn</li>
+							<li>Contact a lactation consultant if you face challenges</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<div class="footer-logo">🌸 Bloom</div>
+			<p>Always consult your healthcare provider for personalized medical advice.</p>
+		</footer>
+	</div>
+
+	<!-- ============================= NUTRITION PAGE ============================= -->
+	<div class="page" id="page-nutrition">
+		<div class="section">
+			<h2 class="section-title">🥗 Health & Nutrition</h2>
+			<p class="section-sub">Nourish two lives with every meal. What you eat matters.</p>
+
+			<div class="nutrition-grid">
+				<div class="nutrition-card">
+					<div class="nut-icon">🥬</div>
+					<h4>Folate / Folic Acid</h4>
+					<p>Prevents neural tube defects. Found in leafy greens, lentils, fortified cereals.</p>
+					<div class="nut-bar">
+						<div class="nut-bar-fill" style="width:90%; background: linear-gradient(90deg, #a8e6a8, #4caf50);"></div>
+					</div>
+				</div>
+				<div class="nutrition-card">
+					<div class="nut-icon">🥩</div>
+					<h4>Iron</h4>
+					<p>Prevents anaemia. Found in red meat, spinach, beans. Take with vitamin C for absorption.</p>
+					<div class="nut-bar">
+						<div class="nut-bar-fill" style="width:80%; background: linear-gradient(90deg, #f5a5a5, #e53935);"></div>
+					</div>
+				</div>
+				<div class="nutrition-card">
+					<div class="nut-icon">🥛</div>
+					<h4>Calcium</h4>
+					<p>Builds baby's bones and teeth. Sources: dairy, fortified plant milk, broccoli, almonds.</p>
+					<div class="nut-bar">
+						<div class="nut-bar-fill" style="width:85%; background: linear-gradient(90deg, #c5b8e8, #7c4dff);"></div>
+					</div>
+				</div>
+				<div class="nutrition-card">
+					<div class="nut-icon">🐟</div>
+					<h4>Omega-3 (DHA)</h4>
+					<p>Crucial for brain and eye development. Safe sources: salmon, sardines, walnuts, flaxseed.</p>
+					<div class="nut-bar">
+						<div class="nut-bar-fill" style="width:75%; background: linear-gradient(90deg, #b3e5fc, #0288d1);"></div>
+					</div>
+				</div>
+				<div class="nutrition-card">
+					<div class="nut-icon">☀️</div>
+					<h4>Vitamin D</h4>
+					<p>Bone health and immune support. Sunlight exposure + fortified foods + supplements.</p>
+					<div class="nut-bar">
+						<div class="nut-bar-fill" style="width:70%; background: linear-gradient(90deg, #ffe082, #fbc02d);"></div>
+					</div>
+				</div>
+				<div class="nutrition-card">
+					<div class="nut-icon">💧</div>
+					<h4>Hydration</h4>
+					<p>Drink 8–10 glasses daily. Coconut water, fruit-infused water, and herbal teas are great.</p>
+					<div class="nut-bar">
+						<div class="nut-bar-fill" style="width:95%; background: linear-gradient(90deg, #b2ebf2, #00acc1);"></div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Foods to eat vs avoid -->
+			<div class="cards-grid" style="margin-top: 40px;">
+				<div class="card">
+					<div class="card-icon">✅</div>
+					<h3>Foods to Enjoy</h3>
+					<ul style="padding-left:4px; margin-top:10px;">
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🥦 Leafy greens (spinach, kale,
+							broccoli)</li>
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🍊 Citrus fruits — vitamin C boost</li>
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🥚 Eggs — complete protein + choline
+						</li>
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🥑 Avocado — healthy fats & folate</li>
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🫘 Legumes (lentils, chickpeas, beans)
+						</li>
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🥕 Colourful vegetables (bell peppers,
+							carrots)</li>
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🌾 Whole grains (oats, quinoa, brown
+							rice)</li>
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🐟 Cooked fatty fish (salmon, sardines)
+						</li>
+					</ul>
+				</div>
+				<div class="card">
+					<div class="card-icon">❌</div>
+					<h3>Foods to Avoid</h3>
+					<ul style="padding-left:4px; margin-top:10px;">
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🍣 Raw fish (sushi) & undercooked meat
+						</li>
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🧀 Unpasteurized dairy and soft cheeses
+						</li>
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">☕ Excess caffeine (>200mg/day)</li>
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🍷 Alcohol — no safe amount in
+							pregnancy</li>
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🐠 High-mercury fish (shark, swordfish,
+							tilefish)</li>
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🥗 Unwashed raw vegetables and sprouts
+						</li>
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🍟 Processed/junk food — empty calories
+						</li>
+						<li style="padding:4px 0; font-size:0.86rem; color:var(--text-mid);">🥩 Deli meats (risk of listeria)</li>
+					</ul>
+				</div>
+			</div>
+
+			<!-- Sample meal plan -->
+			<h3 style="font-family:var(--font-head); margin: 40px 0 20px; font-size:1.4rem;">🍽️ Sample Day Meal Plan</h3>
+			<div class="timeline">
+				<div class="timeline-item">
+					<div class="timeline-dot"></div>
+					<div class="timeline-time">Breakfast · 7:30 AM</div>
+					<div class="timeline-card">
+						<h4>🌅 Warm Start</h4>
+						<p>Oatmeal with banana slices, a handful of walnuts, honey drizzle. Glass of pasteurized orange juice.
+							Prenatal vitamin.</p>
+					</div>
+				</div>
+				<div class="timeline-item">
+					<div class="timeline-dot"></div>
+					<div class="timeline-time">Mid-morning Snack · 10:00 AM</div>
+					<div class="timeline-card">
+						<h4>🍎 Light Bite</h4>
+						<p>Apple slices with almond butter. Herbal pregnancy tea (ginger or chamomile — consult your doctor).</p>
+					</div>
+				</div>
+				<div class="timeline-item">
+					<div class="timeline-dot"></div>
+					<div class="timeline-time">Lunch · 1:00 PM</div>
+					<div class="timeline-card">
+						<h4>🥗 Hearty Bowl</h4>
+						<p>Lentil soup with whole-grain bread. Mixed salad with avocado, tomatoes, chickpeas, and olive oil
+							dressing. Water with lemon.</p>
+					</div>
+				</div>
+				<div class="timeline-item">
+					<div class="timeline-dot"></div>
+					<div class="timeline-time">Afternoon Snack · 3:30 PM</div>
+					<div class="timeline-card">
+						<h4>🧀 Snack Time</h4>
+						<p>Greek yogurt (pasteurized) with mixed berries. A few almonds or cashews.</p>
+					</div>
+				</div>
+				<div class="timeline-item">
+					<div class="timeline-dot"></div>
+					<div class="timeline-time">Dinner · 7:00 PM</div>
+					<div class="timeline-card">
+						<h4>🌙 Nourishing Evening</h4>
+						<p>Baked salmon with roasted vegetables (broccoli, sweet potato, bell pepper). Quinoa. Glass of milk or
+							calcium-fortified drink.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<div class="footer-logo">🌸 Bloom</div>
+			<p>Nutritional needs vary. Always get personalized advice from your dietitian or OB-GYN.</p>
+		</footer>
+	</div>
+
+	<!-- ============================= ROUTINE PAGE ============================= -->
+	<div class="page" id="page-routine">
+		<div class="section">
+			<h2 class="section-title">📅 Daily Care Routine</h2>
+			<p class="section-sub">A gentle rhythm for you and your growing baby.</p>
+
+			<div class="cards-grid" style="margin-bottom: 40px;">
+				<div class="card">
+					<div class="card-icon">🌞</div>
+					<h3>Morning Rituals</h3>
+					<p>Start slow. Allow yourself 10 extra minutes in the morning. Gentle stretching before getting up can ease
+						morning nausea and stiffness.</p>
+					<span class="card-tag tag-peach">Rise gently</span>
+				</div>
+				<div class="card">
+					<div class="card-icon">💆</div>
+					<h3>Skin & Body Care</h3>
+					<p>Moisturize your bump daily with safe oils (coconut, vitamin E) to reduce stretch marks. Wear comfortable,
+						breathable maternity clothing.</p>
+					<span class="card-tag tag-lavender">Self-care</span>
+				</div>
+				<div class="card">
+					<div class="card-icon">🚶</div>
+					<h3>Gentle Movement</h3>
+					<p>A 20–30 minute walk daily improves circulation, mood, and prepares your body for labor. Listen to calming
+						music as you walk.</p>
+					<span class="card-tag tag-sage">Movement</span>
+				</div>
+				<div class="card">
+					<div class="card-icon">😴</div>
+					<h3>Rest & Sleep</h3>
+					<p>Aim for 8–9 hours. Sleep on your left side to improve blood flow to the baby. Use a pregnancy pillow for
+						support.</p>
+					<span class="card-tag tag-rose">Restful nights</span>
+				</div>
+				<div class="card">
+					<div class="card-icon">🛁</div>
+					<h3>Bathing & Hygiene</h3>
+					<p>Warm (not hot) showers or baths. Avoid hot tubs. Use mild, fragrance-free products. Dental hygiene is
+						especially important during pregnancy.</p>
+					<span class="card-tag tag-peach">Hygiene</span>
+				</div>
+				<div class="card">
+					<div class="card-icon">📖</div>
+					<h3>Evening Wind-Down</h3>
+					<p>Read to your baby, journal your thoughts, do gentle prenatal yoga. Limit screen time 1 hour before bed for
+						better sleep quality.</p>
+					<span class="card-tag tag-lavender">Wind down</span>
+				</div>
+			</div>
+
+			<h3 style="font-family:var(--font-head); margin-bottom: 24px; font-size:1.4rem;">⏰ Your Daily Timeline</h3>
+			<div class="timeline">
+				<div class="timeline-item">
+					<div class="timeline-dot"></div>
+					<div class="timeline-time">6:30 AM – Wake Up</div>
+					<div class="timeline-card">
+						<h4>🌅 Gentle Awakening</h4>
+						<p>Take a moment before rising. Do 5 minutes of gentle ankle circles and neck rolls while still in bed.</p>
+					</div>
+				</div>
+				<div class="timeline-item">
+					<div class="timeline-dot"></div>
+					<div class="timeline-time">7:00 AM – Morning Routine</div>
+					<div class="timeline-card">
+						<h4>🪥 Fresh Start</h4>
+						<p>Brush teeth (gum sensitivity is common — use a soft brush). Moisturize skin. Take prenatal vitamins with
+							breakfast.</p>
+					</div>
+				</div>
+				<div class="timeline-item">
+					<div class="timeline-dot"></div>
+					<div class="timeline-time">9:00 AM – Light Activity</div>
+					<div class="timeline-card">
+						<h4>🚶 Morning Walk</h4>
+						<p>20-minute walk in fresh air. Great for mood, circulation, and managing weight gain healthily.</p>
+					</div>
+				</div>
+				<div class="timeline-item">
+					<div class="timeline-dot"></div>
+					<div class="timeline-time">12:30 PM – Rest Break</div>
+					<div class="timeline-card">
+						<h4>😌 Midday Rest</h4>
+						<p>A 20-minute rest or nap can dramatically improve your energy levels in the afternoon.</p>
+					</div>
+				</div>
+				<div class="timeline-item">
+					<div class="timeline-dot"></div>
+					<div class="timeline-time">3:00 PM – Prenatal Yoga</div>
+					<div class="timeline-card">
+						<h4>🧘 Gentle Stretch</h4>
+						<p>15–20 minutes of prenatal yoga or breathing exercises. Cat-cow, child's pose, and pelvic tilts are
+							excellent.</p>
+					</div>
+				</div>
+				<div class="timeline-item">
+					<div class="timeline-dot"></div>
+					<div class="timeline-time">8:00 PM – Evening Care</div>
+					<div class="timeline-card">
+						<h4>🛁 Unwind</h4>
+						<p>Warm shower, belly massage with oil, gentle foot rub. Read something uplifting or journal.</p>
+					</div>
+				</div>
+				<div class="timeline-item">
+					<div class="timeline-dot"></div>
+					<div class="timeline-time">9:30 PM – Sleep Prep</div>
+					<div class="timeline-card">
+						<h4>🌙 Lights Down</h4>
+						<p>Dim lights, avoid phones. Left-side sleeping position with a pillow between your knees for comfort.</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="quote-block" style="margin-top:50px;">
+				<blockquote>"Your body knows what it is doing. Trust it, nourish it, and give it the rest it deserves."
+				</blockquote>
+			</div>
+		</div>
+		<footer>
+			<div class="footer-logo">🌸 Bloom</div>
+			<p>Routines can vary. Build one that feels right for your body and lifestyle.</p>
+		</footer>
+	</div>
+
+	<!-- ============================= WELLNESS PAGE ============================= -->
+	<div class="page" id="page-wellness">
+		<div class="section">
+			<h2 class="section-title">🧘 Mental Wellness</h2>
+			<p class="section-sub">Your mind matters as much as your body. You are not alone.</p>
+
+			<div class="wellness-grid">
+				<div class="wellness-card">
+					<div class="wellness-header">
+						<div class="w-icon">🧘</div>
+						<h3>Mindfulness & Meditation</h3>
+					</div>
+					<div class="wellness-body">
+						<p>Just 10 minutes of daily mindfulness can reduce anxiety, improve sleep, and help you connect with your
+							baby.</p>
+						<div class="tip">💡 Try the "body scan" meditation — close your eyes, breathe slowly, and gently focus on
+							each part of your body.</div>
+					</div>
+				</div>
+				<div class="wellness-card">
+					<div class="wellness-header">
+						<div class="w-icon">🌬️</div>
+						<h3>Breathing Techniques</h3>
+					</div>
+					<div class="wellness-body">
+						<p>Controlled breathing reduces stress, lowers blood pressure, and is one of the best tools for managing
+							labor pain.</p>
+						<div class="tip">💡 4-7-8 Breathing: Inhale for 4 counts, hold for 7, exhale slowly for 8. Repeat 3 times.
+						</div>
+					</div>
+				</div>
+				<div class="wellness-card">
+					<div class="wellness-header">
+						<div class="w-icon">📓</div>
+						<h3>Journaling</h3>
+					</div>
+					<div class="wellness-body">
+						<p>Writing your thoughts, fears, and joy helps process emotions. A pregnancy journal becomes a treasured
+							keepsake.</p>
+						<div class="tip">💡 Try gratitude journaling — write 3 things you're grateful for each evening. It shifts
+							perspective powerfully.</div>
+					</div>
+				</div>
+				<div class="wellness-card">
+					<div class="wellness-header">
+						<div class="w-icon">👥</div>
+						<h3>Social Support</h3>
+					</div>
+					<div class="wellness-body">
+						<p>Staying connected with your partner, family, and friends is vital. Isolation can worsen anxiety and
+							depression.</p>
+						<div class="tip">💡 Join a prenatal group or online community of expecting mothers. Shared experiences are
+							incredibly comforting.</div>
+					</div>
+				</div>
+				<div class="wellness-card">
+					<div class="wellness-header">
+						<div class="w-icon">🎵</div>
+						<h3>Music Therapy</h3>
+					</div>
+					<div class="wellness-body">
+						<p>Calming music lowers cortisol levels. Playing gentle music also stimulates your baby's auditory
+							development.</p>
+						<div class="tip">💡 Create a playlist of your favourite soothing songs and play it during rest time or
+							before sleep.</div>
+					</div>
+				</div>
+				<div class="wellness-card">
+					<div class="wellness-header">
+						<div class="w-icon">🌿</div>
+						<h3>Nature & Fresh Air</h3>
+					</div>
+					<div class="wellness-body">
+						<p>Even 15 minutes outdoors in natural light boosts serotonin, reduces anxiety, and improves sleep quality.
+						</p>
+						<div class="tip">💡 Sit in a garden or near a window with sunlight daily. Nature has a natural calming
+							effect on the mind.</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Mood tracker widget -->
+			<div class="mood-tracker fade-in">
+				<h3>🌡️ How Are You Feeling Today?</h3>
+				<p>Check in with yourself. Your emotions are valid — all of them.</p>
+				<div class="mood-emojis">
+					<div class="mood-emoji"
+						onclick="selectMood(this, 'Wonderful! You\'re glowing today! 🌟 Keep nurturing that joy.')">😄</div>
+					<div class="mood-emoji" onclick="selectMood(this, 'Good day! Keep it up — you\'re doing great, mama. 🌸')">🙂
+					</div>
+					<div class="mood-emoji"
+						onclick="selectMood(this, 'Neutral is okay. Rest, hydrate, and be gentle with yourself today. 🌿')">😐</div>
+					<div class="mood-emoji"
+						onclick="selectMood(this, 'Feeling low is normal. Reach out to a loved one or practice a breathing exercise. 💕')">
+						😔</div>
+					<div class="mood-emoji"
+						onclick="selectMood(this, 'I\'m sorry you\'re struggling. Please talk to someone you trust or your doctor today. 🤗')">
+						😢</div>
+					<div class="mood-emoji"
+						onclick="selectMood(this, 'Anxiety can feel overwhelming. Try 4-7-8 breathing and consider talking to a counselor. 💙')">
+						😰</div>
+				</div>
+				<div id="mood-msg"></div>
+			</div>
+
+			<!-- Warning signs of perinatal depression -->
+			<div class="emergency-banner" style="margin-top:40px;">
+				<div class="em-icon">💙</div>
+				<div>
+					<h3>Perinatal Depression & Anxiety</h3>
+					<p>It is more common than you think — affecting 1 in 5 women. If you feel persistent sadness, hopelessness, or
+						anxiety for more than 2 weeks, please speak to your doctor. This is not a weakness. You deserve support.</p>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<div class="footer-logo">🌸 Bloom</div>
+			<p>Mental health matters. Please seek professional help if needed. You are not alone. 💕</p>
+		</footer>
+	</div>
+
+	<!-- ============================= EMERGENCY PAGE ============================= -->
+	<div class="page" id="page-emergency">
+		<div class="section">
+			<h2 class="section-title">🚨 Emergency Guidance</h2>
+			<p class="section-sub">Know the warning signs. Your instincts are powerful — trust them.</p>
+
+			<div class="emergency-banner">
+				<div class="em-icon">📞</div>
+				<div>
+					<h3>When in doubt — call your doctor or go to the hospital immediately.</h3>
+					<p>This page is a reference guide, not a substitute for professional medical evaluation. If something feels
+						wrong, it is always better to get checked. No concern is too small.</p>
+				</div>
+			</div>
+
+			<div class="emergency-cards">
+				<div class="emergency-card">
+					<h4>🔴 Call Emergency Services (911 / Local) For:</h4>
+					<ul>
+						<li>Severe chest pain or difficulty breathing</li>
+						<li>Sudden severe headache with vision changes</li>
+						<li>Seizures or loss of consciousness</li>
+						<li>Heavy vaginal bleeding (soaking a pad per hour)</li>
+						<li>Baby not moving after 28 weeks</li>
+						<li>Cord prolapse (cord visible in vagina)</li>
+					</ul>
+				</div>
+				<div class="emergency-card">
+					<h4>🟠 Call Your Doctor Urgently For:</h4>
+					<ul>
+						<li>Persistent severe abdominal cramping</li>
+						<li>Signs of preterm labor (contractions before 37 weeks)</li>
+						<li>Water breaking (gush or slow leak of fluid)</li>
+						<li>Sudden swelling of face, hands, or feet</li>
+						<li>High fever over 38°C / 100.4°F</li>
+						<li>Burning or pain when urinating (UTI signs)</li>
+					</ul>
+				</div>
+				<div class="emergency-card">
+					<h4>🟡 Preeclampsia Warning Signs:</h4>
+					<ul>
+						<li>Severe headache not relieved by paracetamol</li>
+						<li>Visual disturbances (blurring, flashing lights)</li>
+						<li>Sudden swelling in face and hands</li>
+						<li>Upper abdominal pain (below ribs)</li>
+						<li>Nausea and vomiting in later pregnancy</li>
+						<li>High blood pressure reading at home</li>
+					</ul>
+				</div>
+				<div class="emergency-card">
+					<h4>🟢 Monitor at Home But Stay Alert:</h4>
+					<ul>
+						<li>Mild spotting in early pregnancy (mention at next visit)</li>
+						<li>Mild swelling of ankles/feet in evening (elevate feet)</li>
+						<li>Braxton Hicks contractions (irregular, fade with movement)</li>
+						<li>Back pain that's mild and positional</li>
+						<li>Mild heartburn or constipation</li>
+					</ul>
+				</div>
+				<div class="emergency-card">
+					<h4>💙 Mental Health Emergencies:</h4>
+					<ul>
+						<li>Thoughts of harming yourself or your baby</li>
+						<li>Feeling completely unable to cope or function</li>
+						<li>Severe panic attacks lasting over 30 minutes</li>
+						<li>Hallucinations or confused thinking</li>
+						<li>Severe insomnia for several days</li>
+					</ul>
+				</div>
+				<div class="emergency-card">
+					<h4>🚗 Labor Signs — When to Go to Hospital:</h4>
+					<ul>
+						<li>Contractions: 5 minutes apart, lasting 60 sec, for 1 hour (5-1-1 rule)</li>
+						<li>Water has broken (clear or green-tinged fluid)</li>
+						<li>Bloody show with increasing contractions</li>
+						<li>Intense, constant back pain</li>
+						<li>First-time mothers: go earlier; experienced mothers: follow 5-1-1</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="quote-block" style="margin-top:40px;">
+				<blockquote>"Trust your body. Trust your instincts. If something doesn't feel right, seek help immediately. No
+					question is ever too small."</blockquote>
+			</div>
+
+			<div
+				style="background:var(--white); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow); margin-top:20px;">
+				<h3 style="font-family:var(--font-head); margin-bottom:16px;">📱 Save These Contacts Now</h3>
+				<div class="nutrition-grid">
+					<div class="nutrition-card">
+						<div class="nut-icon">🏥</div>
+						<h4>Your OB-GYN / Midwife</h4>
+						<p>Save their direct number. Know their after-hours line.</p>
+					</div>
+					<div class="nutrition-card">
+						<div class="nut-icon">🚑</div>
+						<h4>Local Emergency</h4>
+						<p>Emergency: 911 (US) / 999 (UK) / 112 (EU) / 102 (India)</p>
+					</div>
+					<div class="nutrition-card">
+						<div class="nut-icon">🏠</div>
+						<h4>Nearest Maternity Unit</h4>
+						<p>Know the address and route to your delivery hospital.</p>
+					</div>
+					<div class="nutrition-card">
+						<div class="nut-icon">💊</div>
+						<h4>Pharmacist / Helpline</h4>
+						<p>Some countries have 24-hour pregnancy nurse helplines.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<div class="footer-logo">🌸 Bloom</div>
+			<p>This is educational information only. Always seek emergency medical care when in doubt.</p>
+		</footer>
+	</div>
+
+	<!-- ============================= CONTACT PAGE ============================= -->
+	<div class="page" id="page-contact">
+		<div class="section">
+			<h2 class="section-title">💌 Contact & Support</h2>
+			<p class="section-sub">We're here for you. Reach out — no question is too small.</p>
+
+			<div class="contact-grid">
+				<div class="contact-info">
+					<h3>You're Not Alone 🤍</h3>
+					<p>Whether you have a question about a symptom, need emotional support, or just want someone to talk to — our
+						team of trained pregnancy care advisors is here for you.</p>
+
+					<div class="contact-item">
+						<div class="ci-icon">📞</div>
+						<div>
+							<strong>Helpline (24/7)</strong>
+							<p>+1 800-BLOOM-MAMA (US) · +44 800 123 456 (UK)</p>
+						</div>
+					</div>
+					<div class="contact-item">
+						<div class="ci-icon">📧</div>
+						<div>
+							<strong>Email Us</strong>
+							<p>care@bloom-pregnancy.com · Reply within 12 hours</p>
+						</div>
+					</div>
+					<div class="contact-item">
+						<div class="ci-icon">💬</div>
+						<div>
+							<strong>Live Chat</strong>
+							<p>Available Mon–Sat, 8 AM – 8 PM local time</p>
+						</div>
+					</div>
+					<div class="contact-item">
+						<div class="ci-icon">🧘</div>
+						<div>
+							<strong>Prenatal Classes</strong>
+							<p>Free weekly online classes — Wednesdays at 6 PM</p>
+						</div>
+					</div>
+
+					<div class="quote-block" style="margin-top:28px;">
+						<blockquote>"You are braver than you believe, stronger than you seem, and loved more than you know."
+						</blockquote>
+						<cite>— A. A. Milne</cite>
+					</div>
+				</div>
+
+				<div class="form-card">
+					<h3>Send Us a Message 💕</h3>
+					<div class="form-group">
+						<label for="name">Your Name</label>
+						<input type="text" id="name" placeholder="e.g., Sarah" />
+					</div>
+					<div class="form-group">
+						<label for="email">Email Address</label>
+						<input type="email" id="email" placeholder="you@example.com" />
+					</div>
+					<div class="form-group">
+						<label for="weeks">Week of Pregnancy</label>
+						<select id="weeks">
+							<option value="">Select…</option>
+							<option>Weeks 1–12 (First Trimester)</option>
+							<option>Weeks 13–26 (Second Trimester)</option>
+							<option>Weeks 27–40 (Third Trimester)</option>
+							<option>Postpartum Support</option>
+							<option>Planning Pregnancy</option>
+						</select>
+					</div>
+					<div class="form-group">
+						<label for="topic">Topic</label>
+						<select id="topic">
+							<option value="">Select…</option>
+							<option>General Question</option>
+							<option>Symptom Concern</option>
+							<option>Nutrition Advice</option>
+							<option>Mental Wellness</option>
+							<option>Emergency Guidance</option>
+							<option>Partner Support</option>
+						</select>
+					</div>
+					<div class="form-group">
+						<label for="message">Your Message</label>
+						<textarea id="message" placeholder="Write anything on your mind… we're here 💕"></textarea>
+					</div>
+					<button class="btn btn-primary" onclick="submitForm()" style="width:100%; justify-content:center;">
+						Send Message 🌸
+					</button>
+					<div id="form-success">
+						🌸 Thank you for reaching out! We'll respond to you within 12 hours with care and warmth. You've got this,
+						mama! 💕
+					</div>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<div class="footer-logo">🌸 Bloom</div>
+			<p>Bloom Pregnancy Care · Always here for you · Not a substitute for medical advice.</p>
+			<p>Made with 💕 for every expecting mother</p>
+		</footer>
+	</div>
+
+	<!-- ===== JAVASCRIPT ===== -->
+	<script>
+		/* ============ NAV SCROLL ============ */
+		window.addEventListener('scroll', () => {
+			document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+		});
+
+		/* ============ PAGE NAVIGATION ============ */
+		function showPage(pageId) {
+			// Hide all pages
+			document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+			// Show target page
+			document.getElementById('page-' + pageId).classList.add('active');
+			// Update nav active state
+			document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+			const navEl = document.getElementById('nav-' + pageId);
+			if (navEl) navEl.classList.add('active');
+			// Scroll to top
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+			// Trigger fade-in animations
+			setTimeout(initFadeIn, 100);
+			return false;
+		}
+
+		/* ============ HAMBURGER MENU ============ */
+		function toggleMenu() {
+			document.getElementById('mobileMenu').classList.toggle('open');
+		}
+
+		/* ============ TRIMESTER TABS ============ */
+		function showTrimester(id, btn) {
+			document.querySelectorAll('.trimester-content').forEach(c => c.classList.remove('active'));
+			document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+			document.getElementById(id).classList.add('active');
+			btn.classList.add('active');
+		}
+
+		/* ============ ACCORDION ============ */
+		function toggleAccordion(header) {
+			const isOpen = header.classList.contains('open');
+			// Close all in same parent
+			const parent = header.closest('.trimester-content') || document.body;
+			parent.querySelectorAll('.accordion-header').forEach(h => {
+				h.classList.remove('open');
+				h.nextElementSibling.classList.remove('open');
+			});
+			// Open clicked if was closed
+			if (!isOpen) {
+				header.classList.add('open');
+				header.nextElementSibling.classList.add('open');
+			}
+		}
+
+		/* ============ MOOD TRACKER ============ */
+		function selectMood(el, msg) {
+			document.querySelectorAll('.mood-emoji').forEach(e => e.classList.remove('selected'));
+			el.classList.add('selected');
+			const msgEl = document.getElementById('mood-msg');
+			msgEl.textContent = msg;
+			msgEl.style.animation = 'none';
+			msgEl.offsetHeight; // reflow
+			msgEl.style.animation = 'fadeUp 0.4s ease both';
+		}
+
+		/* ============ CONTACT FORM ============ */
+		function submitForm() {
+			const name = document.getElementById('name').value.trim();
+			const email = document.getElementById('email').value.trim();
+			const message = document.getElementById('message').value.trim();
+			if (!name || !email || !message) {
+				alert('Please fill in your name, email, and message. 💕');
+				return;
+			}
+			if (!email.includes('@')) {
+				alert('Please enter a valid email address.');
+				return;
+			}
+			// Show success message
+			const successEl = document.getElementById('form-success');
+			successEl.style.display = 'block';
+			successEl.style.animation = 'fadeUp 0.5s ease both';
+			// Clear form
+			['name', 'email', 'message'].forEach(id => document.getElementById(id).value = '');
+			document.getElementById('weeks').value = '';
+			document.getElementById('topic').value = '';
+			// Hide after 6 seconds
+			setTimeout(() => { successEl.style.display = 'none'; }, 6000);
+		}
+
+		/* ============ SCROLL FADE-IN ============ */
+		function initFadeIn() {
+			const observer = new IntersectionObserver((entries) => {
+				entries.forEach(e => {
+					if (e.isIntersecting) {
+						e.target.classList.add('visible');
+						observer.unobserve(e.target);
+					}
+				});
+			}, { threshold: 0.12 });
+			document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+		}
+		initFadeIn();
+
+		/* ============ ANIMATE PROGRESS BARS ON VIEW ============ */
+		const progressObserver = new IntersectionObserver((entries) => {
+			entries.forEach(e => {
+				if (e.isIntersecting) {
+					const fill = e.target.querySelector('.progress-fill');
+					if (fill) {
+						const target = fill.style.width;
+						fill.style.width = '0%';
+						setTimeout(() => { fill.style.width = target; }, 100);
+					}
+				}
+			});
+		}, { threshold: 0.5 });
+		document.querySelectorAll('.progress-bar').forEach(pb => progressObserver.observe(pb));
+
+		/* ============ CARD ENTRANCE ANIMATIONS ============ */
+		const cardObserver = new IntersectionObserver((entries) => {
+			entries.forEach((e, i) => {
+				if (e.isIntersecting) {
+					e.target.style.animationDelay = (i * 0.06) + 's';
+					e.target.style.animation = 'fadeUp 0.5s ease both';
+					cardObserver.unobserve(e.target);
+				}
+			});
+		}, { threshold: 0.1 });
+		document.querySelectorAll('.card, .wellness-card, .emergency-card, .nutrition-card, .timeline-card').forEach(c => cardObserver.observe(c));
+
+		/* ============ CLOSE MOBILE MENU ON OUTSIDE CLICK ============ */
+		document.addEventListener('click', (e) => {
+			const menu = document.getElementById('mobileMenu');
+			const hamburger = document.querySelector('.hamburger');
+			if (menu.classList.contains('open') && !menu.contains(e.target) && !hamburger.contains(e.target)) {
+				menu.classList.remove('open');
+			}
+		});
+	</script>
+</body>
+
+</html>
